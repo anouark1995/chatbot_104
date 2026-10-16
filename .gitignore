@@ -1,0 +1,17 @@
+# Secrets — API keys live here and must never be committed
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Runtime data: Chroma index and uploaded files are rebuilt by ingestion
+data/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
