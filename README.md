@@ -1,4 +1,14 @@
-# Chatbot 104: getting it running
+# Ask Your Files: hybrid RAG
+
+A chatbot that answers only from the documents you upload (PDF, HTML, Markdown, TXT), with citations, and refuses when the answer isn't there.
+
+- **Structure-aware chunking** along document headings that keeps tables and code blocks intact
+- **Hybrid retrieval**: BM25 and cosine similarity in parallel, merged with Reciprocal Rank Fusion
+- **Typed answers** with citations and an explicit refusal flag
+- **Observability and evaluation**: every step traced in Langfuse, plus an edge-case dataset
+- **Stack**: Python, FastAPI, OpenAI, LangChain, ChromaDB, Langfuse
+
+# Getting it running
 
 How to install, start and stop everything. For how the system works, see
 [WALKTHROUGH.md](WALKTHROUGH.md).
@@ -7,15 +17,15 @@ All commands are run from the `chatbot_104` folder.
 
 ## 1. One-time setup
 
-**Python 3.10 is required.** On this Mac (macOS 13), chromadb's dependency
+**Python 3.10 is required.** On macOS 13, chromadb's dependency
 `onnxruntime` has no wheel for Python 3.14, but it does for 3.10.
 
 ```bash
-cd ~/Desktop/Tech-AI/chatbot_104
+git clone https://github.com/anouark1995/chatbot_104.git && cd chatbot_104
 ```
 
 ```bash
-/Library/Frameworks/Python.framework/Versions/3.10/bin/python3 -m venv .venv
+python3.10 -m venv .venv
 ```
 
 ```bash
