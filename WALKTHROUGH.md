@@ -255,7 +255,7 @@ is its chunking report. The UI links each answer to its trace
 
 ## 7. Evaluation: the edge-case dataset
 
-`evaluation/edge_cases.py` holds 25 questions about the sample documents. Each
+`evaluation/edge_cases.py` holds questions about the sample documents. Each
 fact, and each *absent* fact (e.g. `5432`, `winget`), was checked against the
 files.
 
@@ -284,14 +284,15 @@ files.
 
 ### Results of the first run
 
-```
-cases run: 25/25
-  refusal_correct      25/25  (100%)
-  retrieval_hit        16/17  (94%)
-  section_hit          10/10  (100%)
-  mentions_key_facts   16/17  (94%)
-  median latency       2.7s
-```
+| Metric | Result |
+|---|---|
+| `refusal_correct` | 100% |
+| `retrieval_hit` | 94% |
+| `section_hit` | 100% |
+| `mentions_key_facts` | 94% |
+| Median latency | 2.7 s |
+
+The set is small and hand-written, so these scores are a smoke test.
 
 **The one failure is a real limitation, not a fluke.** For the
 multi-document question, all 5 slots went to RFC 7519, so RFC 9457 never
